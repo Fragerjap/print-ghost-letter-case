@@ -1,4 +1,4 @@
-const CACHE = 'ghost-letters-v1';
+const CACHE = 'ghost-letters-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -29,6 +29,15 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
+  // 1) Navigations (cold launch, reload, link tap) → always from cache
+  if (event.request.mode === 'navigate') {
+    event.respondWith(
+      caches.match('./').then((cached) => cached || caches.match('./index.html'))
+    );
+    return;
+  }
+
+  // 2) Everything else → cache-first, fall back to network
   event.respondWith(
     caches.match(event.request).then((cached) => cached || fetch(event.request))
   );
