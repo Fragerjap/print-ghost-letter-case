@@ -1,2 +1,2 @@
-# print-ghost-letter-case
+Ghost letters
 Display large random numbers for a game
